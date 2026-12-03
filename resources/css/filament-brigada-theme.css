@@ -555,18 +555,22 @@
 /*
  * Vertical rhythm under the page heading. Filament wraps the heading and the page body in
  * a flex column carrying a 32px row gap plus 32px of vertical padding, on top of
- * `.fi-main`'s own page padding — and `.fi-page-content` adds its grid gap again for the
- * header-widgets container, which renders to zero height on pages without header widgets
- * but still occupies a row. Left alone that stacks ~93px under every heading; the header's
- * own margin is the single gap this design wants.
+ * `.fi-main`'s own page padding. Left alone that stacks ~64px under every heading; the
+ * header's own margin is the single gap this design wants.
  */
 .fi-page-header-main-ctn {
   row-gap: 0;
   padding-block: 0;
 }
 
+/*
+ * Between the blocks of the page body: header widgets, the page's own content and footer
+ * widgets. Filament leaves the widget containers out when a page has none, so this gap
+ * only appears where there is something to separate, and matches the space under the
+ * heading.
+ */
 .fi-page-content {
-  row-gap: 0;
+  row-gap: clamp(16px, 1.6vw, 24px);
 }
 
 /*
