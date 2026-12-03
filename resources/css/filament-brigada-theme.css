@@ -1064,6 +1064,22 @@
   color: var(--hue-danger);
 }
 
+/*
+ * Badge lists with "show more" (`limitList()` + `expandableLimitedList()`). Filament only
+ * keeps the hidden items when the list has line breaks, and then stacks the badges one
+ * per line. Lay them out next to each other again, wrapping when the cell runs out of
+ * room. Bulleted lists keep their stacked bullets.
+ */
+.fi-ta-text.fi-ta-text-has-badges.fi-ta-text-has-line-breaks:not(.fi-bulleted) ul,
+ul.fi-ta-text.fi-ta-text-has-badges.fi-ta-text-has-line-breaks:not(.fi-bulleted),
+.fi-in-text.fi-in-text-has-badges.fi-in-text-has-line-breaks:not(.fi-bulleted) ul,
+ul.fi-in-text.fi-in-text-has-badges.fi-in-text-has-line-breaks:not(.fi-bulleted) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: 0.375rem;
+  row-gap: 0.25rem;
+}
+
 /* ======================================================================
    MODALS, DROPDOWNS, NOTIFICATIONS
    ====================================================================== */
